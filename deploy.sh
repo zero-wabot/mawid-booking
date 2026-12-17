@@ -14,6 +14,8 @@ GENERATED=0
 if [ -z "${ADMIN_KEY:-}" ]; then
   ADMIN_KEY="mawid-$(LC_ALL=C tr -dc 'a-f0-9' < /dev/urandom | head -c 10)"
   GENERATED=1
+else
+  echo "تحذير: بتستخدم كود إدارة جاهز من البيئة. اتأكد إنه مش مستخدم في نشر تاني — كل عميل لازم كود خاص بيه." >&2
 fi
 if [ "${#ADMIN_KEY}" -lt 10 ]; then
   echo "كود الإدارة قصير جدًا (${#ADMIN_KEY} حرف). استخدم ١٠ حروف على الأقل." >&2
