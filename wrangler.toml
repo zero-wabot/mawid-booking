@@ -1,0 +1,11 @@
+name = "mawid-api"
+main = "worker/index.js"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mawid_booking"
+database_id = "eee424e4-57b8-4ba2-8a3b-127366290358"
+
+[observability]
+enabled = true
