@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>إدارة الحجوزات</title>
+  <meta name="robots" content="noindex" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">ح</div>
+      <div class="brand-text">
+        <h1>إدارة الحجوزات</h1>
+        <p id="admin-sub">لوحة صاحب المكان</p>
+      </div>
+    </div>
+    <div class="hero-actions">
+      <a class="chip ghost" href="./index.html">صفحة الحجز</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="card" id="login-card">
+      <h2 class="step-title">ادخل الكود</h2>
+      <form id="login-form">
+        <label class="field">
+          <span>كود الإدارة</span>
+          <input id="key" type="password" autocomplete="current-password" placeholder="••••••" dir="ltr" />
+        </label>
+        <p id="login-error" class="error hidden" role="alert"></p>
+        <button class="btn primary" type="submit">دخول</button>
+      </form>
+    </section>
+
+    <section id="panel" class="hidden">
+      <div class="card">
+        <div class="admin-bar">
+          <select id="f-status" aria-label="الحالة">
+            <option value="">كل الحالات</option>
+            <option value="pending">معلّق</option>
+            <option value="confirmed">مؤكد</option>
+            <option value="cancelled">ملغي</option>
+          </select>
+          <input id="f-date" type="date" aria-label="اليوم" />
+          <input id="f-q" type="search" placeholder="اسم أو رقم أو كود" aria-label="بحث" />
+          <button id="refresh" class="btn ghost" type="button" style="width:auto;min-height:40px;padding:8px 14px;font-size:14px">تحديث</button>
+          <button id="logout" class="btn ghost" type="button" style="width:auto;min-height:40px;padding:8px 14px;font-size:14px">خروج</button>
+        </div>
+        <div class="stats" id="stats"></div>
+      </div>
+      <div id="list"></div>
+    </section>
+  </main>
+
+  <footer class="foot"><p>لوحة الحجوزات — خاصة بصاحب المكان</p></footer>
+
+  <script src="./site-config.js"></script>
+  <script src="./admin.js"></script>
+</body>
+</html>
