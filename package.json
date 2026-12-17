@@ -1,0 +1,18 @@
+{
+  "name": "mawid-booking-template",
+  "version": "1.0.0",
+  "description": "قالب موقع حجز عربي RTL على Cloudflare Pages + Workers + D1",
+  "main": "index.js",
+  "scripts": {
+    "deploy:api": "wrangler deploy",
+    "deploy:web": "wrangler pages deploy public --project-name=mawid-booking --branch=main",
+    "schema": "wrangler d1 execute mawid_booking --remote --file=schema.sql"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "wrangler": "^4.175.0"
+  },
+  "private": true
+}
