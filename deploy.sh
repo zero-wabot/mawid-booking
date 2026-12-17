@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# نشر القالب من الصفر لحساب Cloudflare
+# الاستخدام: CLOUDFLARE_API_TOKEN=xxx CLOUDFLARE_ACCOUNT_ID=yyy ./deploy.sh
+set -euo pipefail
+
+: "${CLOUDFLARE_API_TOKEN:?set CLOUDFLARE_API_TOKEN}"
+: "${CLOUDFLARE_ACCOUNT_ID:?set CLOUDFLARE_ACCOUNT_ID}"
+DB_NAME="${DB_NAME:-mawid_booking}"
+PAGES_PROJECT="${PAGES_PROJECT:-mawid-booking}"
+ADMIN_KEY="${ADMIN_KEY:?set ADMIN_KEY (the owner dashboard code)}"
+
+echo "1/5 قاعدة البيانات"
+npx wrangler d1 create "$DB_NAME" || echo "(موجودة بالفعل)"
+DB_ID=$(npx wrangler d1 list --json | jq -r --arg n "$DB_NAME" '.[] | select(.name==$n) | .uuid' | head -1)
+sed -i "s/^database_id = .*/database_id = \"$DB_ID\"/" wrangler.toml
+
+echo "2/5 الجداول"
+npx wrangler d1 execute "$DB_NAME" --remote --file=schema.sql
+
+echo "3/5 الـ Worker"
+npx wrangler deploy
+printf '%s' "$ADMIN_KEY" | npx wrangler secret put ADMIN_KEY
+
+echo "4/5 الصفحات"
+npx wrangler pages project create "$PAGES_PROJECT" --production-branch=main 2>/dev/null || true
+npx wrangler pages deploy public --project-name="$PAGES_PROJECT" --branch=main --commit-dirty=true
+
+echo "5/5 خلص — افتح https://$PAGES_PROJECT.pages.dev"
+echo "متنساش تحط رابط الـ Worker في public/site-config.js وتنشر الصفحات تاني."
