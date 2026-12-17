@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>حجز موعد</title>
+  <meta name="description" content="احجز ميعادك أونلاين في أقل من دقيقة." />
+  <meta name="theme-color" content="#0e7c66" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="brand">
+      <div class="logo" id="logo" aria-hidden="true"></div>
+      <div class="brand-text">
+        <h1 id="biz-name">…</h1>
+        <p id="biz-tagline"></p>
+      </div>
+    </div>
+    <div class="hero-actions">
+      <a id="call-link" class="chip" href="tel:">اتصال</a>
+      <a id="wa-link" class="chip" href="#" target="_blank" rel="noopener">واتساب</a>
+      <a class="chip ghost" href="./admin.html">إدارة</a>
+    </div>
+  </header>
+
+  <main>
+    <p id="loading" class="loading">جاري التحميل…</p>
+
+    <div id="app" class="hidden">
+      <section class="card" id="step-service">
+        <h2 class="step-title"><span class="num">١</span> اختار الخدمة</h2>
+        <div id="services" class="services"></div>
+      </section>
+
+      <section class="card hidden" id="step-date">
+        <h2 class="step-title"><span class="num">٢</span> اختار اليوم</h2>
+        <div id="dates" class="dates"></div>
+      </section>
+
+      <section class="card hidden" id="step-time">
+        <h2 class="step-title"><span class="num">٣</span> اختار الميعاد</h2>
+        <p class="muted" id="slots-hint"></p>
+        <div id="slots" class="slots"></div>
+      </section>
+
+      <section class="card hidden" id="step-form">
+        <h2 class="step-title"><span class="num">٤</span> بياناتك</h2>
+        <div id="summary" class="summary"></div>
+        <form id="booking-form" novalidate>
+          <label class="field">
+            <span>الاسم</span>
+            <input id="name" name="name" type="text" autocomplete="name" required maxlength="60" placeholder="اسمك الكامل" />
+          </label>
+          <label class="field">
+            <span>رقم الموبايل</span>
+            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="01xxxxxxxxx" dir="ltr" />
+          </label>
+          <label class="field">
+            <span>ملاحظات <em>(اختياري)</em></span>
+            <textarea id="notes" name="notes" rows="2" maxlength="300" placeholder="أي حاجة تحب تقولها للمكان"></textarea>
+          </label>
+          <p id="form-error" class="error hidden" role="alert"></p>
+          <button id="submit-btn" class="btn primary" type="submit">تأكيد الحجز</button>
+          <p class="muted small">الحجز بيوصل للمكان فورًا، وهيأكدوه معاك على نفس الرقم.</p>
+        </form>
+      </section>
+
+      <section class="card hidden" id="step-done">
+        <div class="done-icon" aria-hidden="true">✓</div>
+        <h2>تم الحجز</h2>
+        <p id="done-text" class="muted"></p>
+        <div id="done-card" class="summary"></div>
+        <div class="done-actions">
+          <a id="done-wa" class="btn ghost" href="#" target="_blank" rel="noopener">ابعت التفاصيل واتساب</a>
+          <button id="again" class="btn primary" type="button">احجز ميعاد تاني</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="card info">
+      <h2 class="step-title">المواعيد والمكان</h2>
+      <div id="hours" class="hours"></div>
+      <p class="muted" id="address"></p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p id="foot-name"></p>
+  </footer>
+
+  <script src="./site-config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
